@@ -21,4 +21,5 @@ type Particle struct {
 	Opacity                            float64
 	VitesseX, VitesseY                 float64
 	VitesseInitialeX, VitesseInitialeY float64
+	VitesseRotation                    float64
 }

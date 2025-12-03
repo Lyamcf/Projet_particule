@@ -15,8 +15,8 @@ func AddSysteme() *Particle {
 		VX := 0.0
 		VY := 1 * config.General.Gravité
 		if config.General.RebondMur {
-			VY = float64(rand.Intn(16)) + 3
-			VX = float64(rand.Intn(16)) + 3
+			VY = float64(rand.Intn(11)) + 3
+			VX = float64(rand.Intn(11)) + 3
 			if rand.Intn(2) == 1 {
 				VX = -VX
 			}
@@ -33,13 +33,14 @@ func AddSysteme() *Particle {
 			VitesseInitialeX: VX,
 			VitesseY:         VY,
 			VitesseInitialeY: VY,
-			ScaleX:           1, ScaleY: 1,
+			ScaleX:           0.05, ScaleY: 0.05,
 			ColorRed: 1, ColorGreen: 1, ColorBlue: 1,
-			Opacity: 1,
+			Opacity:         1,
+			VitesseRotation: 0.05,
 		}
 	} else {
-		VX := float64(rand.Intn(12-(-15)+1)-15) + rand.Float64() + 3
-		VY := -float64(rand.Intn(15)) + 3
+		VX := float64(rand.Intn(5-(-15)+1)-15) + rand.Float64() + 3
+		VY := -float64(rand.Intn(10)) + 3
 		return &Particle{
 			PositionX:        float64(config.General.WindowSizeX) / 2,
 			PositionY:        float64(config.General.WindowSizeY) / 2,
@@ -47,9 +48,10 @@ func AddSysteme() *Particle {
 			VitesseInitialeX: VX,
 			VitesseY:         VY,
 			VitesseInitialeY: VY,
-			ScaleX:           1, ScaleY: 1,
+			ScaleX:           0.05, ScaleY: 0.05,
 			ColorRed: 1, ColorGreen: 1, ColorBlue: 1,
-			Opacity: 1,
+			Opacity:         1,
+			VitesseRotation: 0.05,
 		}
 	}
 }

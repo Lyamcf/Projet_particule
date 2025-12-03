@@ -8,21 +8,43 @@ import "project-particles/config"
 // projet.
 // C'est à vous de développer cette fonction.
 func (s *System) Update() {
+	var particleSize float64 = 5
 	for e := s.Content.Front(); e != nil; e = e.Next() {
 		p := e.Value.(*Particle)
 		if config.General.RebondMur {
-			if p.PositionX >= float64(config.General.WindowSizeX)-(2*p.ScaleX) || p.PositionX < 1 {
+			if p.PositionX > float64(config.General.WindowSizeX)-(2*p.ScaleX) {
 				p.VitesseX = -p.VitesseX
-				if p.VitesseX < 3 {
+				p.PositionX = float64(config.General.WindowSizeX) - (particleSize * p.ScaleX)
+				if p.VitesseX < -3 {
 					p.VitesseX += 0.5
 				}
 				if p.VitesseX > 3 {
 					p.VitesseX -= 0.5
 				}
 			}
-			if p.PositionY >= float64(config.General.WindowSizeY)-(2*p.ScaleY) || p.PositionY <= 0 {
-				print(p.VitesseY)
+			if p.PositionX < 1 {
+				p.VitesseX = -p.VitesseX
+				p.PositionX = 0
+				if p.VitesseX < -3 {
+					p.VitesseX += 0.5
+				}
+				if p.VitesseX > 3 {
+					p.VitesseX -= 0.5
+				}
+			}
+			if p.PositionY >= float64(config.General.WindowSizeY)-(2*p.ScaleY) {
 				p.VitesseY = -p.VitesseY
+				p.PositionY = float64(config.General.WindowSizeY) - (particleSize * p.ScaleY)
+				if p.VitesseY < -3 {
+					p.VitesseY += 0.5
+				}
+				if p.VitesseY > 3 {
+					p.VitesseY -= 0.5
+				}
+			}
+			if p.PositionY <= 0 {
+				p.VitesseY = -p.VitesseY
+				p.PositionY = 0
 				if p.VitesseY < -3 {
 					p.VitesseY += 0.5
 				}
@@ -41,7 +63,7 @@ func (s *System) Update() {
 
 		p.PositionY += p.VitesseY
 		p.PositionX += p.VitesseX
-
+		p.Rotation += p.VitesseRotation
 	}
 	config.General.SpawnNumber += config.General.SpawnRate
 	i := int(config.General.SpawnNumber)
