@@ -12,25 +12,44 @@ import (
 // centre de l'écran.
 func AddSysteme() *Particle {
 	if config.General.RandomSpawn {
+		VX := 0.0
+		VY := 1 * config.General.Gravité
+		if config.General.RebondMur {
+			VY = float64(rand.Intn(16)) + 3
+			VX = float64(rand.Intn(16)) + 3
+			if rand.Intn(2) == 1 {
+				VX = -VX
+			}
+			if rand.Intn(2) == 1 {
+				VX = -VX
+			}
+
+		}
 		return &Particle{
 			PositionX: float64(rand.Intn(config.General.WindowSizeX-1)) + rand.Float64(),
 			PositionY: float64(rand.Intn(config.General.WindowSizeY-2)) + rand.Float64(),
-			VitesseX:  0,
-			VitesseY:  1 * config.General.Gravité,
-			ScaleX:    1, ScaleY: 1,
-			ColorRed: 0, ColorGreen: 1, ColorBlue: 1,
+
+			VitesseX:         VX,
+			VitesseInitialeX: VX,
+			VitesseY:         VY,
+			VitesseInitialeY: VY,
+			ScaleX:           1, ScaleY: 1,
+			ColorRed: 1, ColorGreen: 1, ColorBlue: 1,
 			Opacity: 1,
 		}
 	} else {
+		VX := float64(rand.Intn(12-(-15)+1)-15) + rand.Float64() + 3
+		VY := -float64(rand.Intn(15)) + 3
 		return &Particle{
-			PositionX: float64(config.General.WindowSizeX) / 2,
-			PositionY: float64(config.General.WindowSizeY) / 2,
-			VitesseX:  float64(rand.Intn(15-(-15)+1)-15) + rand.Float64(),
-			VitesseY:  -float64(rand.Intn(20)),
-			ScaleX:    1, ScaleY: 1,
-			ColorRed: 0, ColorGreen: 1, ColorBlue: 1,
+			PositionX:        float64(config.General.WindowSizeX) / 2,
+			PositionY:        float64(config.General.WindowSizeY) / 2,
+			VitesseX:         VX,
+			VitesseInitialeX: VX,
+			VitesseY:         VY,
+			VitesseInitialeY: VY,
+			ScaleX:           1, ScaleY: 1,
+			ColorRed: 1, ColorGreen: 1, ColorBlue: 1,
 			Opacity: 1,
 		}
 	}
-
 }

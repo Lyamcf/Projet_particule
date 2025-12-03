@@ -18,7 +18,15 @@ func NewSystem() System {
 			VX := 0.0
 			VY := 1 * config.General.Gravité
 			if config.General.RebondMur {
-				VY = 10
+				VY = float64(rand.Intn(16)) + 3
+				VX = float64(rand.Intn(16)) + 3
+				if rand.Intn(2) == 1 {
+					VX = -VX
+				}
+				if rand.Intn(2) == 1 {
+					VX = -VX
+				}
+
 			}
 			l.PushFront(&Particle{
 				PositionX: float64(rand.Intn(config.General.WindowSizeX-1)) + rand.Float64(),
@@ -33,8 +41,8 @@ func NewSystem() System {
 				Opacity: 1,
 			})
 		} else {
-			VX := float64(rand.Intn(15-(-15)+1)-15) + rand.Float64()
-			VY := -float64(rand.Intn(20))
+			VX := float64(rand.Intn(12-(-15)+1)-15) + rand.Float64() + 3
+			VY := -float64(rand.Intn(15)) + 3
 			l.PushFront(&Particle{
 				PositionX:        float64(config.General.WindowSizeX) / 2,
 				PositionY:        float64(config.General.WindowSizeY) / 2,

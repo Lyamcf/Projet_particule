@@ -11,16 +11,16 @@ func (s *System) Update() {
 	for e := s.Content.Front(); e != nil; e = e.Next() {
 		p := e.Value.(*Particle)
 		if config.General.RebondMur {
-			if p.PositionX >= float64(config.General.WindowSizeX)-+p.ScaleX || p.PositionX < 1 {
+			if p.PositionX >= float64(config.General.WindowSizeX)-(2*p.ScaleX) || p.PositionX < 1 {
 				p.VitesseX = -p.VitesseX
-				if p.VitesseX < 0 {
+				if p.VitesseX < 3 {
 					p.VitesseX += 0.5
 				}
-				if p.VitesseX > 0 {
+				if p.VitesseX > 3 {
 					p.VitesseX -= 0.5
 				}
 			}
-			if p.PositionY >= float64(config.General.WindowSizeY)-p.ScaleY || p.PositionY <= 0 {
+			if p.PositionY >= float64(config.General.WindowSizeY)-(2*p.ScaleY) || p.PositionY <= 0 {
 				print(p.VitesseY)
 				p.VitesseY = -p.VitesseY
 				if p.VitesseY < -3 {

@@ -8,7 +8,7 @@
 	"RandomSpawn": true,
 	"SpawnX": 400,
 	"SpawnY": 400,
-	"SpawnRate": 0
+	"SpawnRate": 0.05
 ,
 	"SpawnNumber" : 0,
 	"Gravité" : 9.89,
