@@ -2,7 +2,7 @@
 	"WindowTitle": "Project particles",
 	"WindowSizeX": 800,
   "WindowSizeY": 600,
-	"ParticleImage": "assets/particle.png",
+	"ParticleImage": "assets/particleinit.png",
 	"Debug": true,
 	"InitNumParticles": 1,
 	"RandomSpawn": true,

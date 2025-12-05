@@ -36,8 +36,8 @@ func NewSystem() System {
 				VitesseInitialeX: VX,
 				VitesseY:         VY,
 				VitesseInitialeY: VY,
-				ScaleX:           0.05, ScaleY: 0.05,
-				ColorRed: 50, ColorGreen: 100, ColorBlue: 10,
+				ScaleX:           1.05, ScaleY: 1.05,
+				ColorRed: 1, ColorGreen: 1, ColorBlue: 1,
 				Opacity:         1,
 				VitesseRotation: 0.05,
 			})
@@ -51,8 +51,8 @@ func NewSystem() System {
 				VitesseInitialeX: VX,
 				VitesseY:         VY,
 				VitesseInitialeY: VY,
-				ScaleX:           0.05, ScaleY: 0.05,
-				ColorRed: 15, ColorGreen: 15, ColorBlue: 15,
+				ScaleX:           1.05, ScaleY: 1.05,
+				ColorRed: 1, ColorGreen: 1, ColorBlue: 1,
 				Opacity:         1,
 				VitesseRotation: 0.05,
 			})
