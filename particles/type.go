@@ -10,9 +10,8 @@ type System struct {
 }
 
 // Particle définit une particule.
-// Elle possède une position, une rotation, une taille, une couleur, et une
-// opacité. Vous ajouterez certainement d'autres caractéristiques aux particules
-// durant le projet.
+// Elle possède une position, une Vitesse de rotation, une taille, une couleur, une vitesse initial et une
+// opacité.
 type Particle struct {
 	PositionX, PositionY               float64
 	Rotation                           float64
@@ -22,4 +21,5 @@ type Particle struct {
 	VitesseX, VitesseY                 float64
 	VitesseInitialeX, VitesseInitialeY float64
 	VitesseRotation                    float64
+	Lifetime                           int
 }

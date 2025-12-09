@@ -7,9 +7,10 @@ func (s *System) Update() {
 
 	var particleSize float64 = 5
 	for e := s.Content.Front(); e != nil; e = e.Next() {
+
 		p := e.Value.(*Particle)
 		if config.General.RebondMur {
-			// Test des rebond avec les position
+			// rebond sur les bordure de l'écran
 			if p.PositionX > float64(config.General.WindowSizeX)-(2*p.ScaleX) {
 				p.VitesseX = -p.VitesseX
 				p.PositionX = float64(config.General.WindowSizeX) - (particleSize * p.ScaleX)
@@ -59,18 +60,31 @@ func (s *System) Update() {
 			} else if p.VitesseX > 0 {
 				p.VitesseX -= 0.2
 			}
+			//suprime si depasse de l'écran par le bas
+			if p.PositionY > float64(config.General.WindowSizeY)+50 {
+				//s.Content.Remove(e)
+			}
 		}
 
 		// Déplacement et rotation
 		p.PositionY += p.VitesseY
 		p.PositionX += p.VitesseX
 		p.Rotation += p.VitesseRotation
+
+		// modifie l'opacité selon le temps
+		p.Lifetime = p.Lifetime + 1
+		p.Opacity = 1 - float64(p.Lifetime)/float64(config.General.MaxLifetime)
+		if p.Lifetime >= config.General.MaxLifetime {
+			//s.Content.Remove(e)
+		}
+
 	}
 	config.General.SpawnNumber += config.General.SpawnRate
 	i := int(config.General.SpawnNumber)
 	config.General.SpawnNumber -= float64(i)
 	for e := 0; e < i; e++ {
 		s.Content.PushBack(AddSysteme())
+
 	}
 
 }

@@ -19,7 +19,8 @@ type Config struct {
 	SpawnNumber              float64
 	Gravité                  float64
 	Largeur                  int
-	RebondMur                bool
+	RebondMur                bool //Permet de savoir si les particule vont rebondire sur les mur
+	MaxLifetime              int  // temps de vie d'une particule
 }
 
 var General Config

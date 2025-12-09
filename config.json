@@ -1,17 +1,18 @@
 {
 	"WindowTitle": "Project particles",
 	"WindowSizeX": 800,
-  "WindowSizeY": 600,
+  	"WindowSizeY": 600,
 	"ParticleImage": "assets/particleinit.png",
 	"Debug": true,
 	"InitNumParticles": 1,
-	"RandomSpawn": true,
+	"RandomSpawn": false,
 	"SpawnX": 400,
 	"SpawnY": 400,
-	"SpawnRate": 100,
-	"SpawnNumber" : 100,
+	"SpawnRate": 1,
+	"SpawnNumber" : 1,
 	"Gravité" : 9.89,
 	"Largeur" : 10,
 	"RebondMur" : true,
-	"VitesseRotation" : 0
+	"VitesseRotation" : 0,
+	"MaxLifetime" : 480
 }
