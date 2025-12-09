@@ -2,16 +2,14 @@ package particles
 
 import "project-particles/config"
 
-// Update mets à jour l'état du système de particules (c'est-à-dire l'état de
-// chacune des particules) à chaque pas de temps. Elle est appellée exactement
-// 60 fois par seconde (de manière régulière) par la fonction principale du
-// projet.
-// C'est à vous de développer cette fonction.
 func (s *System) Update() {
+	/* Permet de mettre a jour l'etat d'une particule, et d'en ajouter de nouvelle si necessaire. La fonction Update utilise les valeur de Config pour agire sur es particule */
+
 	var particleSize float64 = 5
 	for e := s.Content.Front(); e != nil; e = e.Next() {
 		p := e.Value.(*Particle)
 		if config.General.RebondMur {
+			// Test des rebond avec les position
 			if p.PositionX > float64(config.General.WindowSizeX)-(2*p.ScaleX) {
 				p.VitesseX = -p.VitesseX
 				p.PositionX = float64(config.General.WindowSizeX) - (particleSize * p.ScaleX)
@@ -52,7 +50,9 @@ func (s *System) Update() {
 					p.VitesseY -= 0.5
 				}
 			}
+
 		} else {
+			// Chute
 			p.VitesseY += 0.1 * config.General.Gravité
 			if p.VitesseX < 0 {
 				p.VitesseX += 0.2
@@ -61,6 +61,7 @@ func (s *System) Update() {
 			}
 		}
 
+		// Déplacement et rotation
 		p.PositionY += p.VitesseY
 		p.PositionX += p.VitesseX
 		p.Rotation += p.VitesseRotation

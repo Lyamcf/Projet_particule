@@ -6,12 +6,10 @@ import (
 	"project-particles/config"
 )
 
-// NewSystem est une fonction qui initialise un système de particules et le
-// retourne à la fonction principale du projet, qui se chargera de l'afficher.
-// C'est à vous de développer cette fonction.
-// Dans sa version actuelle, cette fonction affiche une particule blanche au
-// centre de l'écran.
 func NewSystem() System {
+	/* Création d'un nouveuax systeme en prenant en compte les differentte valeur de Config
+	2 manière d'apparition soit aléatoirement soit au centre en fontaine.
+	*/
 	l := list.New()
 	for i := 0; i < config.General.InitNumParticles; i++ {
 		if config.General.RandomSpawn {

@@ -8,9 +8,8 @@
 	"RandomSpawn": true,
 	"SpawnX": 400,
 	"SpawnY": 400,
-	"SpawnRate": 0.005
-,
-	"SpawnNumber" : 0,
+	"SpawnRate": 100,
+	"SpawnNumber" : 100,
 	"Gravité" : 9.89,
 	"Largeur" : 10,
 	"RebondMur" : true,
