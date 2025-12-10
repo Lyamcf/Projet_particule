@@ -1,6 +1,9 @@
 package particles
 
-import "container/list"
+import (
+	"container/list"
+	"project-particles/config"
+)
 
 // System définit un système de particules.
 // Pour le moment il ne contient qu'une liste de particules, mais cela peut
@@ -22,4 +25,13 @@ type Particle struct {
 	VitesseInitialeX, VitesseInitialeY float64
 	VitesseRotation                    float64
 	Lifetime                           int
+}
+
+func (p *Particle) EstDansCadre() bool {
+	//Vérifie si la particule est dans le cadre de l'écran (le plus 10 pour la sécurité  )
+	if p.PositionY > float64(config.General.WindowSizeY)+(2*p.ScaleY*config.General.Dy)+10 || p.PositionY < 0.0-(2*p.ScaleY*config.General.Dy)-10 || p.PositionX > float64(config.General.WindowSizeX)+(2*p.ScaleX*config.General.Dx)+10 || p.PositionY < 0.0-(2*p.ScaleX*config.General.Dx)-10 {
+		return false
+	}
+	return true
+
 }

@@ -11,9 +11,11 @@ func (s *System) Update() {
 		p := e.Value.(*Particle)
 		if config.General.RebondMur {
 			// rebond sur les bordure de l'écran
-			if p.PositionX > float64(config.General.WindowSizeX)-(2*p.ScaleX) {
+			// vitesse reduite a chaque rebond avec une vitesse min de 3 pour reduir les bug
+			if p.PositionX > float64(config.General.WindowSizeX)-(2*p.ScaleX*config.General.Dx) {
 				p.VitesseX = -p.VitesseX
 				p.PositionX = float64(config.General.WindowSizeX) - (particleSize * p.ScaleX)
+
 				if p.VitesseX < -3 {
 					p.VitesseX += 0.5
 				}
@@ -31,7 +33,7 @@ func (s *System) Update() {
 					p.VitesseX -= 0.5
 				}
 			}
-			if p.PositionY >= float64(config.General.WindowSizeY)-(2*p.ScaleY) {
+			if p.PositionY >= float64(config.General.WindowSizeY)-(2*p.ScaleY*config.General.Dy) {
 				p.VitesseY = -p.VitesseY
 				p.PositionY = float64(config.General.WindowSizeY) - (particleSize * p.ScaleY)
 				if p.VitesseY < -3 {
@@ -61,7 +63,7 @@ func (s *System) Update() {
 				p.VitesseX -= 0.2
 			}
 			//suprime si depasse de l'écran par le bas
-			if p.PositionY > float64(config.General.WindowSizeY)+50 {
+			if p.EstDansCadre() == false {
 				//s.Content.Remove(e)
 			}
 		}
