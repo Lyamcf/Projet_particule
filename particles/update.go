@@ -73,7 +73,7 @@ func (s *System) Update() {
 		p.PositionX += p.VitesseX
 		p.Rotation += p.VitesseRotation
 
-		// modifie l'opacité selon le temps
+		// modifie l'opacité selon le temps pour faire disparaitre les particule au fur et a mesure du temps
 		p.Lifetime = p.Lifetime + 1
 		p.Opacity = 1 - float64(p.Lifetime)/float64(config.General.MaxLifetime)
 		if p.Lifetime >= config.General.MaxLifetime {
@@ -81,6 +81,7 @@ func (s *System) Update() {
 		}
 
 	}
+	// ajout de nouvelle partiule dans le systeme 
 	config.General.SpawnNumber += config.General.SpawnRate
 	i := int(config.General.SpawnNumber)
 	config.General.SpawnNumber -= float64(i)

@@ -6,12 +6,13 @@ import (
 )
 
 func AddSysteme() *Particle {
-	//Fonction qui renvoie une nouvelle particule qui prend en compte les valeurs de configs
-
+		// VX et VY correspond a la vitesse de la particule a la création
+		// Permet d'avoir une vitesse positif ou négatifs a l'initialisation
 	if config.General.RandomSpawn {
 		VX := 0.0
 		VY := 1 * config.General.Gravité
 		if config.General.RebondMur {
+			// Initialisation d'une Vitesse  random >3
 			VY = float64(rand.Intn(11)) + 3
 			VX = float64(rand.Intn(11)) + 3
 			if rand.Intn(2) == 1 {
@@ -23,6 +24,7 @@ func AddSysteme() *Particle {
 
 		}
 		return &Particle{
+			//initialisation de la particule 
 			PositionX: float64(rand.Intn(config.General.WindowSizeX-1)) + rand.Float64(),
 			PositionY: float64(rand.Intn(config.General.WindowSizeY-2)) + rand.Float64(),
 
