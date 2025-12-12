@@ -2,6 +2,7 @@ package particles
 
 import (
 	"project-particles/config"
+	"project-particles/particle"
 	"reflect"
 	"testing"
 )
@@ -29,7 +30,7 @@ func TestDeplacement_Rebond(t *testing.T) {
 	config.General.RebondMur = true
 
 	sys := NewSystem()
-	p := sys.Content.Front().Value.(*Particle)
+	p := sys.Content.Front().Value.(*particle.Particle)
 	vitesseXAvantUpdate := p.VitesseX
 	posXAvant := p.PositionX
 	RotationAvant := p.Rotation
@@ -52,7 +53,7 @@ func TestDeplacement_Gravité(t *testing.T) {
 	config.General.RebondMur = false
 
 	sys := NewSystem()
-	p := sys.Content.Front().Value.(*Particle)
+	p := sys.Content.Front().Value.(*particle.Particle)
 	vitesseYAvantUpdate := p.VitesseY
 	posYAvant := p.PositionY
 	RotationAvant := p.Rotation
@@ -71,7 +72,7 @@ func TestOpacité(t *testing.T) {
 	config.General.WindowSizeY = 600
 
 	sys := NewSystem()
-	p := sys.Content.Front().Value.(*Particle)
+	p := sys.Content.Front().Value.(*particle.Particle)
 	opacité := p.Opacity
 	sys.Update()
 	if opacité < p.Opacity {

@@ -1,6 +1,9 @@
 package particles
 
-import "project-particles/config"
+import (
+	"project-particles/config"
+	"project-particles/particle"
+)
 
 func (s *System) Update() {
 	/* Permet de mettre a jour l'etat d'une particule, et d'en ajouter de nouvelle si necessaire. La fonction Update utilise les valeur de Config pour agire sur es particule */
@@ -8,7 +11,7 @@ func (s *System) Update() {
 	var particleSize float64 = 5
 	for e := s.Content.Front(); e != nil; e = e.Next() {
 
-		p := e.Value.(*Particle)
+		p := e.Value.(*particle.Particle)
 		if config.General.RebondMur {
 			// rebond sur les bordure de l'écran
 			// vitesse reduite a chaque rebond avec une vitesse min de 3 pour reduir les bug
@@ -81,12 +84,12 @@ func (s *System) Update() {
 		}
 
 	}
-	// ajout de nouvelle partiule dans le systeme 
+	// ajout de nouvelle partiule dans le systeme
 	config.General.SpawnNumber += config.General.SpawnRate
 	i := int(config.General.SpawnNumber)
 	config.General.SpawnNumber -= float64(i)
 	for e := 0; e < i; e++ {
-		s.Content.PushBack(AddSysteme())
+		s.Content.PushBack(particle.AddSysteme())
 
 	}
 

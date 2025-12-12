@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"project-particles/assets"
 	"project-particles/config"
-	"project-particles/particles"
+	"project-particles/particle"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/ebitenutil"
@@ -17,7 +17,7 @@ import (
 func (g *game) Draw(screen *ebiten.Image) {
 
 	for e := g.system.Content.Front(); e != nil; e = e.Next() {
-		p, ok := e.Value.(*particles.Particle)
+		p, ok := e.Value.(*particle.Particle)
 		if ok {
 			options := ebiten.DrawImageOptions{}
 			options.GeoM.Rotate(p.Rotation)
