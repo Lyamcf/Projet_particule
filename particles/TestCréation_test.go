@@ -15,6 +15,16 @@ func TestNbParticule(t *testing.T) {
 		t.Fatal("Attendu :", expect, " fourni :", result)
 	}
 }
+func TestNbParticule_beaucoup(t *testing.T) {
+	config.General.InitNumParticles = 100000
+	expect := config.General.InitNumParticles
+	result := NewSystem().Content.Len()
+
+	if !reflect.DeepEqual(result, expect) {
+
+		t.Fatal("Attendu :", expect, " fourni :", result)
+	}
+}
 func TestIn(t *testing.T) {
 	sys := NewSystem()
 	for e := sys.Content.Front(); e != nil; e = e.Next() {
