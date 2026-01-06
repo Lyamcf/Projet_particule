@@ -1,13 +1,17 @@
 package particles
 
 import(
-	"project-particles/config"
+	"project-particles/particle"
 )
+// Dans ce fichier on defini une structure de liste chainé permettant de stocker des particule qui ne sont plus utilisé et qui peuvent etre recycler
+// on utilise une liste chainé pour stocker les valeur et on utilise donc un model de pile
+// on garde toujours un element en bas de la pile permettant de pouvoir retourner une particule sans important quand la liste et vide et pas besoin donc d'en ajouter une nouvelle 
+
 
 
 type elt struct {
-	Precedent *particle
-	element particle
+	Precedent *elt
+	element particle.Particle
 	
 	
 }
@@ -17,23 +21,32 @@ type Recyclage struct {
 	len int
 
 }
-func (l Recyclage) ajout(p particle){
-	var el elt 
+func (l Recyclage)	init() Recyclage {
+	var r Recyclage	
+	var el *elt
 	el.Precedent = nil
-	if l.int != 0 {
-		el.Precedent = l.tete
-	}
+	el.element = *particle.AddSysteme()
+	r.tete = el
+	r.len = 1
+	return r
+}
+func (l Recyclage) ajout(p particle.Particle){
+	// permet d'ajouter une particule a la liste chainé de particule recyclable
+	var el *elt 
+	el.Precedent = l.tete
 	el.element = p
 	l.tete = el
 	l.len++
 }
 
-func (l Recyclage) enlever() (p Particle,vide Bool) {
-	if l.len == 0 {
-		return nil,true
+func (l Recyclage) enlever() (p particle.Particle,vide bool) {
+	// permet de retourner une particuule qui peu etre recycler si il n'y en a pas retour le booeen true et la particule 1 de la liste chainé qui est une particule vide 
+
+	if l.len <=1  {
+		return l.tete.element,true
 	}
 	temp := l.tete.element
-	l.tete = el.Precedent
+	l.tete = l.tete.Precedent
 	l.len--
 	return temp,false 
 }
