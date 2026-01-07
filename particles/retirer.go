@@ -4,7 +4,7 @@ import "project-particles/particle"
 
 
 func Delsysteme(p *particle.Particle, r *Recyclage)  {
-	// Supprime une particule du système
+	// Supprime une particule du système et l'ajoute à la liste des particules recyclables
 
 	p.Active = false
 	p.PositionX = -1000

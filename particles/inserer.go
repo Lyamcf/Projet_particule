@@ -5,6 +5,11 @@ import ("project-particles/particle"
 	
 	)	
 
+	// Ajoute une particule au système de particules
+	// Si des particules recyclables sont disponibles, réutilise l'une d'entre elles
+	// Sinon creer une nouvelle particule
+	// Permet d'optimiser la gestion de la mémoire 
+
 func Ajsysteme(s *System)  {
 	p,vide :=    s.RecycledParticles.enlever() 
 	if  vide {

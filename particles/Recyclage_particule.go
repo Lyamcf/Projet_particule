@@ -22,6 +22,7 @@ type Recyclage struct {
 
 }
 func init_re() Recyclage {
+	//Permet d'initialiser la liste chainé de particule recyclable avec une particule vide en bas de la pile
 	var r Recyclage	
 
 	el := &elt{}
@@ -42,7 +43,7 @@ func (l *Recyclage) ajout(p *particle.Particle){
 }
 
 func (l *Recyclage) enlever() (p *particle.Particle,vide bool) {
-	// permet de retourner une particuule qui peu etre recycler si il n'y en a pas retour le booeen true et la particule 1 de la liste chainé qui est une particule vide 
+	// permet de retourner une particuule qui peu etre recycler si il n'y en a pas retour le boeen vaut true et la particule 1 de la liste chainé qui est une particule vide 
 
 	if l.len <=1  {
 		return l.tete.element,true
