@@ -37,6 +37,7 @@ func AddSysteme() *Particle {
 			Opacity:         1,
 			VitesseRotation: 0.05,
 			Lifetime:        0,
+			active:         true,
 		}
 	} else {
 		VX := float64(rand.Intn(5-(-15)+1)-15) + rand.Float64() + 3
@@ -53,6 +54,7 @@ func AddSysteme() *Particle {
 			Opacity:         1,
 			VitesseRotation: 0.05,
 			Lifetime:        0,
+			active:         true,
 		}
 	}
 }

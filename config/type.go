@@ -23,6 +23,7 @@ type Config struct {
 	MaxLifetime              int     // temps de vie d'une particule
 	Dx                       float64 //JFB largeur du sprite
 	Dy                       float64 //JFB hauteur du sprite
+	
 
 }
 
