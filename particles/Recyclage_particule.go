@@ -21,7 +21,7 @@ type Recyclage struct {
 	len int
 
 }
-func Init() Recyclage {
+func init_re() Recyclage {
 	var r Recyclage	
 	var el *elt
 	el.Precedent = nil
@@ -51,5 +51,3 @@ func (l Recyclage) enlever() (p particle.Particle,vide bool) {
 	return temp,false 
 }
 
-
-r:= particles.Init()

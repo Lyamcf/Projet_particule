@@ -8,13 +8,11 @@ import (
 )
 
 func NewSystem() System {
-	// Création d'un nouveuax systeme en prenant en compte les differentte valeur de Config
-	//2 manière d'apparition soit aléatoirement soit au centre en fontaine.
+	// Crée un nouveau système de particules initialisé avec le nombre de particules défini dans la configuration
 
 	l := list.New()
 	for i := 0; i < config.General.InitNumParticles; i++ {
-		// VX et VY correspond a la vitesse de la particule a la création
-		// Permet d'avoir une vitesse positif ou négatifs a l'initialisation
+		r:= init_re()
 		l.PushFront(particle.AddSysteme())
 
 		}

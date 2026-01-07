@@ -1,8 +1,9 @@
-package particle
-import "project-particles/config"
+package particles
+import "project-particles/particle"
 
 
-def Delsysteme(p *Particle)  {
+
+func Delsysteme(p *particle.Particle)  {
 	// Supprime une particule du système
 
 	p.active = false
@@ -11,7 +12,7 @@ def Delsysteme(p *Particle)  {
 	p.VitesseX = 0
 	p.VitesseY = 0
 	
-	config.r.ajoute(p)
+	r.ajoute(p)
 
 
 }
