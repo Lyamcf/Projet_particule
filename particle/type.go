@@ -13,5 +13,5 @@ type Particle struct {
 	VitesseInitialeX, VitesseInitialeY float64
 	VitesseRotation                    float64
 	Lifetime                           int
-	active							 bool
+	Active							 bool
 }

@@ -24,7 +24,7 @@ func main() {
 	ebiten.SetWindowSize(config.General.WindowSizeX, config.General.WindowSizeY)
 
 	g := game{system: particles.NewSystem()}
-	r:= particles.Init()
+	
 
 	err := ebiten.RunGame(&g)
 	if err != nil {

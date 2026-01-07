@@ -11,7 +11,7 @@ import(
 
 type elt struct {
 	Precedent *elt
-	element particle.Particle
+	element *particle.Particle
 	
 	
 }
@@ -23,23 +23,25 @@ type Recyclage struct {
 }
 func init_re() Recyclage {
 	var r Recyclage	
-	var el *elt
+
+	el := &elt{}
+	
 	el.Precedent = nil
-	el.element = *particle.AddSysteme()
+	el.element = particle.AddSysteme()
 	r.tete = el
 	r.len = 1
 	return r
 }
-func (l Recyclage) ajout(p particle.Particle){
+func (l *Recyclage) ajout(p *particle.Particle){
 	// permet d'ajouter une particule a la liste chainé de particule recyclable
-	var el *elt 
+	el := &elt{}
 	el.Precedent = l.tete
 	el.element = p
 	l.tete = el
 	l.len++
 }
 
-func (l Recyclage) enlever() (p particle.Particle,vide bool) {
+func (l *Recyclage) enlever() (p *particle.Particle,vide bool) {
 	// permet de retourner une particuule qui peu etre recycler si il n'y en a pas retour le booeen true et la particule 1 de la liste chainé qui est une particule vide 
 
 	if l.len <=1  {

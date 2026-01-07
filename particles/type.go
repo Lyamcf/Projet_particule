@@ -9,4 +9,6 @@ import (
 // évoluer durant votre projet.
 type System struct {
 	Content *list.List
+
+	RecycledParticles *Recyclage
 }

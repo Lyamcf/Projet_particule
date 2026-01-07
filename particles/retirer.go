@@ -3,16 +3,17 @@ import "project-particles/particle"
 
 
 
-func Delsysteme(p *particle.Particle)  {
+func Delsysteme(p *particle.Particle, r *Recyclage)  {
 	// Supprime une particule du système
 
-	p.active = false
+	p.Active = false
 	p.PositionX = -1000
 	p.PositionY = -1000
 	p.VitesseX = 0
 	p.VitesseY = 0
 	
-	r.ajoute(p)
+	r.ajout(p)
+	
 
 
 }

@@ -1,9 +1,9 @@
 package particles
 
-import (
-	"project-particles/config"
-	"project-particles/particle"
-)
+import ("project-particles/config"
+"project-particles/particle")
+
+
 
 func (s *System) Update() {
 	/* Permet de mettre a jour l'etat d'une particule, et d'en ajouter de nouvelle si necessaire. La fonction Update utilise les valeur de Config pour agire sur es particule */
@@ -12,6 +12,9 @@ func (s *System) Update() {
 	for e := s.Content.Front(); e != nil; e = e.Next() {
 
 		p := e.Value.(*particle.Particle)
+		if !p.Active {
+			continue
+		}
 		if config.General.RebondMur {
 			// rebond sur les bordure de l'écran
 			// vitesse reduite a chaque rebond avec une vitesse min de 3 pour reduir les bug
@@ -67,7 +70,8 @@ func (s *System) Update() {
 			}
 			//suprime si depasse de l'écran par le bas
 			if p.EstDansCadre() == false {
-				//s.Content.Remove(e)
+				Delsysteme(p, s.RecycledParticles)
+				
 			}
 		}
 
@@ -80,11 +84,11 @@ func (s *System) Update() {
 		p.Lifetime = p.Lifetime + 1
 		p.Opacity = 1 - float64(p.Lifetime)/float64(config.General.MaxLifetime)
 		if p.Lifetime >= config.General.MaxLifetime {
-			//s.Content.Remove(e)
+			Delsysteme(p, s.RecycledParticles)
 		}
 
 	}
-	// ajout de nouvelle partiule dans le systeme
+	// ajout de nouvelle partiule dans le systeme 
 	config.General.SpawnNumber += config.General.SpawnRate
 	i := int(config.General.SpawnNumber)
 	config.General.SpawnNumber -= float64(i)
