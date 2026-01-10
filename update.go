@@ -1,12 +1,87 @@
 package main
 
+import (
+	"image/color"
+	"project-particles/config"
+
+	"project-particles/particles"
+
+	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/inpututil"
+)
+
 // Update se charge d'appeler la fonction Update du système de particules
 // g.system. Elle est appelée automatiquement exactement 60 fois par seconde par
 // la bibliothèque Ebiten. Cette fonction ne devrait pas être modifiée sauf
 // pour les deux dernières extensions.
+
 func (g *game) Update() error {
 
-	g.system.Update()
+	// regarde si on est dans le menu
+	if config.General.Menu {
+
+		g.playButton.Update()
+		if g.playButton.IsHovered && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+			// si on clique sur le bouton play on lance le jeu
+			config.General.Menu = false
+		}
+
+		// Mise à jour des autres boutons
+		// Change leur état et couleur en fonction du clic
+		// Permet de modifier les options du jeu dans config
+		g.debugButton.Update()
+		if g.debugButton.IsHovered && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+
+			config.General.Debug = !config.General.Debug
+
+			if config.General.Debug {
+				g.debugButton.Color = color.RGBA{0, 255, 0, 255} // Vert
+			} else {
+				g.debugButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
+			}
+		}
+
+		g.couleurButton.Update()
+		if g.couleurButton.IsHovered && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+			config.General.Couleur = !config.General.Couleur
+
+			if config.General.Couleur {
+				g.couleurButton.Color = color.RGBA{0, 255, 0, 255} // Vert
+			} else {
+				g.couleurButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
+			}
+		}
+
+		g.RebondMurButton.Update()
+		if g.RebondMurButton.IsHovered && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+			config.General.RebondMur = !config.General.RebondMur
+
+			if config.General.RebondMur {
+				g.RebondMurButton.Color = color.RGBA{0, 255, 0, 255} // Vert
+			} else {
+				g.RebondMurButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
+			}
+		}
+
+		g.RandomSpawnButton.Update()
+		if g.RandomSpawnButton.IsHovered && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+			config.General.RandomSpawn = !config.General.RandomSpawn
+
+			if config.General.RandomSpawn {
+				g.RandomSpawnButton.Color = color.RGBA{0, 255, 0, 255} // Vert
+			} else {
+				g.RandomSpawnButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
+			}
+		}
+
+	} else {
+		// Lance le systeme de particules
+		g.system.Update()
+		if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+			config.General.Menu = true
+			g.system = particles.NewSystem()
+		}
+	}
 
 	return nil
 }

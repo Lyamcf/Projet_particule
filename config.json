@@ -14,5 +14,7 @@
 	"Largeur" : 10,
 	"RebondMur" : true,
 	"VitesseRotation" : 0,
-	"MaxLifetime" : 480
+	"MaxLifetime" : 480,
+	"Menu": true,
+	"Couleur": false
 }

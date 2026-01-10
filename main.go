@@ -1,8 +1,11 @@
 package main
 
 import (
+	"image/color"
 	"log"
+
 	"project-particles/assets"
+	"project-particles/button"
 	"project-particles/config"
 	"project-particles/particles"
 
@@ -15,6 +18,7 @@ import (
 // particules encapsulé dans un "game" et appelle la fonction RunGame qui se
 // charge de faire les mise-à-jour (Update) et affichages (Draw) de manière
 // régulière.
+
 func main() {
 
 	config.Get("config.json")
@@ -23,8 +27,65 @@ func main() {
 	ebiten.SetWindowTitle(config.General.WindowTitle)
 	ebiten.SetWindowSize(config.General.WindowSizeX, config.General.WindowSizeY)
 
-	g := game{system: particles.NewSystem()}
-	
+	// Initialisation des boutons du menu avec leurs positions, tailles et couleurs on les met au millieu de l'ecran
+	btnPlay := button.Button{
+		X: config.General.WindowSizeX/2 - 50, Y: 100, W: 100, H: 50,
+		Label: "PLAY",
+		Color: color.RGBA{100, 100, 100, 255},
+	}
+
+	colDebug := color.RGBA{255, 0, 0, 255} // Rouge (False)
+	if config.General.Debug {
+		colDebug = color.RGBA{0, 255, 0, 255} // Vert (True)
+	}
+
+	btnDebug := button.Button{
+		X: config.General.WindowSizeX/2 - 50, Y: 200, W: 100, H: 50,
+		Label: "DEBUG",
+		Color: colDebug,
+	}
+
+	colRebondMur := color.RGBA{255, 0, 0, 255} // Rouge (False)
+	if config.General.RebondMur {
+		colRebondMur = color.RGBA{0, 255, 0, 255} // Vert (True)
+	}
+
+	btnRebondMur := button.Button{
+		X: config.General.WindowSizeX/2 - 50, Y: 300, W: 100, H: 50,
+		Label: "REBOND",
+		Color: colRebondMur,
+	}
+
+	colRandomSpawn := color.RGBA{255, 0, 0, 255} // Rouge (False)
+	if config.General.RandomSpawn {
+		colRandomSpawn = color.RGBA{0, 255, 0, 255} // Vert (True)
+	}
+
+	btnRandomSpawn := button.Button{
+		X: config.General.WindowSizeX/2 - 50, Y: 400, W: 100, H: 50,
+		Label: "RANDOM",
+		Color: colRandomSpawn,
+	}
+
+	colCouleur := color.RGBA{255, 0, 0, 255} // Rouge (False)
+	if config.General.Couleur {
+		colCouleur = color.RGBA{0, 255, 0, 255} // Vert (True)
+	}
+
+	btnCouleur := button.Button{
+		X: config.General.WindowSizeX/2 - 50, Y: 500, W: 100, H: 50,
+		Label: "COULEUR",
+		Color: colCouleur,
+	}
+
+	g := game{
+		system:            particles.NewSystem(),
+		playButton:        btnPlay,
+		debugButton:       btnDebug,
+		couleurButton:     btnCouleur,
+		RebondMurButton:   btnRebondMur,
+		RandomSpawnButton: btnRandomSpawn,
+	}
 
 	err := ebiten.RunGame(&g)
 	if err != nil {

@@ -14,18 +14,38 @@ import (
 // g.system. Elle est appelée automatiquement environ 60 fois par seconde par
 // la bibliothèque Ebiten. Cette fonction pourra être légèrement modifiée quand
 // c'est précisé dans le sujet.
+
 func (g *game) Draw(screen *ebiten.Image) {
+	if config.General.Menu {
+		// Affiche le fond du menu
+		screen.DrawImage(assets.FondImage, nil)
 
-	for e := g.system.Content.Front(); e != nil; e = e.Next() {
-		p, ok := e.Value.(*particle.Particle)
-		if ok {
-			options := ebiten.DrawImageOptions{}
-			options.GeoM.Rotate(p.Rotation)
-			options.GeoM.Scale(p.ScaleX, p.ScaleY)
-			options.GeoM.Translate(p.PositionX, p.PositionY)
-			options.ColorM.Scale(p.ColorRed, p.ColorGreen, p.ColorBlue, p.Opacity)
-			screen.DrawImage(assets.ParticleImage, &options)
+		// Dessiner les boutons
+		g.playButton.Draw(screen)
+		g.debugButton.Draw(screen)
+		g.couleurButton.Draw(screen)
+		g.RebondMurButton.Draw(screen)
+		g.RandomSpawnButton.Draw(screen)
 
+		// Ajouter des labels aux boutons pour indiquer leur fonction
+		ebitenutil.DebugPrintAt(screen, "Lancer le jeu", g.playButton.X, g.playButton.Y-20)
+		ebitenutil.DebugPrintAt(screen, "Mode Debug ", g.debugButton.X, g.debugButton.Y-20)
+		ebitenutil.DebugPrintAt(screen, "Couleur ", g.couleurButton.X, g.couleurButton.Y-20)
+		ebitenutil.DebugPrintAt(screen, "Rebond Mur ", g.RebondMurButton.X, g.RebondMurButton.Y-20)
+		ebitenutil.DebugPrintAt(screen, "Random Spawn ", g.RandomSpawnButton.X, g.RandomSpawnButton.Y-20)
+	} else {
+		for e := g.system.Content.Front(); e != nil; e = e.Next() {
+
+			p, ok := e.Value.(*particle.Particle)
+			if ok {
+				options := ebiten.DrawImageOptions{}
+				options.GeoM.Rotate(p.Rotation)
+				options.GeoM.Scale(p.ScaleX, p.ScaleY)
+				options.GeoM.Translate(p.PositionX, p.PositionY)
+				options.ColorM.Scale(p.ColorRed, p.ColorGreen, p.ColorBlue, p.Opacity)
+				screen.DrawImage(assets.ParticleImage, &options)
+
+			}
 		}
 	}
 

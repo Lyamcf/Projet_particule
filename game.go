@@ -1,6 +1,9 @@
 package main
 
-import "project-particles/particles"
+import (
+	"project-particles/button"
+	"project-particles/particles"
+)
 
 // game est un type qui implémente l'interface Game de la bibliothèque Ebiten
 // car il dispose d'une méthode Update, d'une méthode Draw et d'une méthode
@@ -9,4 +12,10 @@ import "project-particles/particles"
 // pour les deux dernières extensions.
 type game struct {
 	system particles.System
+	//Les bouttons du menu
+	playButton        button.Button
+	debugButton       button.Button
+	couleurButton     button.Button
+	RebondMurButton   button.Button
+	RandomSpawnButton button.Button
 }

@@ -5,8 +5,8 @@ import (
 )
 
 // System définit un système de particules.
-// Pour le moment il ne contient qu'une liste de particules, mais cela peut
-// évoluer durant votre projet.
+// Le système contient une liste de particules actives et un gestionnaire de recyclage de particules.
+
 type System struct {
 	Content *list.List
 
