@@ -2,21 +2,32 @@ package particles
 
 import (
 	"container/list"
-	
 	"project-particles/config"
 	"project-particles/particle"
 )
 
+// NewSystem crée et initialise un nouveau système de particules.
+//
+// Le système est prérempli avec un nombre de particules égal à
+// la valeur définie dans la configuration globale.
+// Une structure de recyclage est également initialisée afin
+// d’optimiser les allocations mémoire.
 func NewSystem() System {
-	// Crée un nouveau système de particules initialisé avec le nombre de particules défini dans la configuration
 
+	// Création de la liste chaînée qui contiendra les particules actives
 	l := list.New()
-	r:= init_re()
+
+	// Initialisation de la structure de recyclage des particules
+	r := init_re()
+
+	// Création et ajout des particules initiales dans le système
 	for i := 0; i < config.General.InitNumParticles; i++ {
 		l.PushFront(particle.AddSysteme())
+	}
 
-		}
-	
-	return System{Content: l, 
-        RecycledParticles: &r,}
+	// Retourne un système de particules entièrement initialisé
+	return System{
+		Content:           l,
+		RecycledParticles: &r,
+	}
 }
