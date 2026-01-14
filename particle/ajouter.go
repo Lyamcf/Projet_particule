@@ -26,6 +26,16 @@ func AddSysteme() *Particle {
 	}
 
 	// =========================
+	// Couleur
+	// =========================
+
+	if config.General.Couleur {
+		p.ColorRed = config.General.Red
+		p.ColorGreen = config.General.Green
+		p.ColorBlue = config.General.Blue
+	}
+
+	// =========================
 	// CAS 1 : Spawn aléatoire
 	// =========================
 	if config.General.RandomSpawn {

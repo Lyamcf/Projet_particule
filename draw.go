@@ -18,7 +18,7 @@ import (
 func (g *game) Draw(screen *ebiten.Image) {
 	if config.General.Menu {
 		// Affiche le fond du menu
-		screen.DrawImage(assets.FondImage, nil)
+		//screen.DrawImage(assets.FondImage, nil)
 
 		// Dessiner les boutons
 		g.playButton.Draw(screen)

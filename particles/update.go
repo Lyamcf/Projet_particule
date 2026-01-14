@@ -118,7 +118,9 @@ func (s *System) Update() {
 			Delsysteme(p, s.RecycledParticles)
 		}
 	}
-
+	if config.General.Couleur {
+		particle.Update_couleur()
+	}
 	// ----- Apparition de nouvelles particules -----
 	// Le SpawnRate est additionné à chaque frame dans une variable accumulatrice.
 	// Lorsqu’une valeur entière est atteinte, ce nombre de particules est créé.

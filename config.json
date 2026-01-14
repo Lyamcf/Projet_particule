@@ -8,7 +8,7 @@
 	"RandomSpawn": true,
 	"SpawnX": 400,
 	"SpawnY": 400,
-	"SpawnRate": 10,
+	"SpawnRate": 1,
 	"SpawnNumber" : 1,
 	"Gravité" : 9.89,
 	"Largeur" : 10,
@@ -24,6 +24,12 @@
 	"RectHeight": 150,
 	"CircleCenterX": 400,
 	"CircleCenterY": 300,
-	"CircleRadius": 100
+	"CircleRadius": 100,
+	"Red": 1,                     
+	"Blue":  1,                   
+	"Green":1,
+	"SigneR":false,
+	"SigneB":false,
+	"SigneG":false
 
 }
