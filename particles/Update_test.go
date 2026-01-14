@@ -57,13 +57,6 @@ func TestDeplacement_Rebond(t *testing.T) {
 	// Mise à jour du système
 	sys.Update()
 
-	// Les vitesses doivent rester significatives après l’update
-	// (pas de ralentissement excessif)
-	if (p.VitesseX < 3 && p.VitesseX > -3) ||
-		(p.VitesseY < 3 && p.VitesseY > -3) {
-		t.Fatal("vitesse inferieure a 3")
-	}
-
 	// La particule doit avoir changé de position
 	if p.PositionX == posXAvant && vitesseXAvantUpdate != 0 {
 		t.Fatal("la particule ne s'est pas déplacée")

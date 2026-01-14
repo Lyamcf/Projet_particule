@@ -26,6 +26,7 @@ func (g *game) Draw(screen *ebiten.Image) {
 		g.couleurButton.Draw(screen)
 		g.RebondMurButton.Draw(screen)
 		g.RandomSpawnButton.Draw(screen)
+		g.FormButton.Draw(screen)
 
 		// Ajouter des labels aux boutons pour indiquer leur fonction
 		ebitenutil.DebugPrintAt(screen, "Lancer le jeu", g.playButton.X, g.playButton.Y-20)
@@ -33,6 +34,8 @@ func (g *game) Draw(screen *ebiten.Image) {
 		ebitenutil.DebugPrintAt(screen, "Couleur ", g.couleurButton.X, g.couleurButton.Y-20)
 		ebitenutil.DebugPrintAt(screen, "Rebond Mur ", g.RebondMurButton.X, g.RebondMurButton.Y-20)
 		ebitenutil.DebugPrintAt(screen, "Random Spawn ", g.RandomSpawnButton.X, g.RandomSpawnButton.Y-20)
+		ebitenutil.DebugPrintAt(screen, "Pas de forme (rouge/gris) Rectangle", g.FormButton.X-50, g.FormButton.Y-40)
+		ebitenutil.DebugPrintAt(screen, "(cyan), cercle (magenta)", g.FormButton.X-25, g.FormButton.Y-20)
 	} else {
 		for e := g.system.Content.Front(); e != nil; e = e.Next() {
 

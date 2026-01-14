@@ -68,9 +68,30 @@ func (g *game) Update() error {
 			config.General.RandomSpawn = !config.General.RandomSpawn
 
 			if config.General.RandomSpawn {
-				g.RandomSpawnButton.Color = color.RGBA{0, 255, 0, 255} // Vert
+				g.RandomSpawnButton.Color = color.RGBA{0, 255, 0, 255} // Vert*
+				config.General.GeneratorType = ""
+				g.FormButton.Color = color.RGBA{163, 163, 163, 255} // gris (inactif)
 			} else {
 				g.RandomSpawnButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
+				config.General.GeneratorType = ""
+				g.FormButton.Color = color.RGBA{255, 0, 0, 255} // Rouge (Pas de forme)
+			}
+		}
+		g.FormButton.Update()
+		if g.FormButton.IsHovered && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+			if config.General.RandomSpawn {
+				config.General.GeneratorType = ""
+				g.FormButton.Color = color.RGBA{163, 163, 163, 255} // gris (inactif)
+			} else if config.General.GeneratorType == "" {
+				config.General.GeneratorType = "rectangle"
+				g.FormButton.Color = color.RGBA{67, 246, 247, 255} // Bleu (rectangle)
+			} else if config.General.GeneratorType == "rectangle" {
+				config.General.GeneratorType = "circle"
+				g.FormButton.Color = color.RGBA{247, 67, 226, 255} // mauve (cercle)
+
+			} else {
+				config.General.GeneratorType = ""
+				g.FormButton.Color = color.RGBA{255, 0, 0, 255} // Rouge (Pas de forme)
 			}
 		}
 

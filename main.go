@@ -31,7 +31,7 @@ func main() {
 	btnPlay := button.Button{
 		X: config.General.WindowSizeX/2 - 50, Y: 100, W: 100, H: 50,
 		Label: "PLAY",
-		Color: color.RGBA{100, 100, 100, 255},
+		Color: color.RGBA{255, 153, 0, 255},
 	}
 
 	colDebug := color.RGBA{255, 0, 0, 255} // Rouge (False)
@@ -78,6 +78,23 @@ func main() {
 		Color: colCouleur,
 	}
 
+	colForm := color.RGBA{255, 0, 0, 255} // Rouge (Pas de forme)
+	if config.General.GeneratorType == "rectangle" {
+		colForm = color.RGBA{67, 246, 247, 255} // Bleu (rectangle)
+	}
+	if config.General.GeneratorType == "circle" {
+		colForm = color.RGBA{247, 67, 226, 255} // mauve (cercle)
+	}
+	if config.General.RandomSpawn {
+		colForm = color.RGBA{163, 163, 163, 255} // gris (inactif)
+	}
+
+	btnForm := button.Button{
+		X: config.General.WindowSizeX/2 + 150, Y: 400, W: 100, H: 50,
+		Label: "FORM",
+		Color: colForm,
+	}
+
 	g := game{
 		system:            particles.NewSystem(),
 		playButton:        btnPlay,
@@ -85,6 +102,7 @@ func main() {
 		couleurButton:     btnCouleur,
 		RebondMurButton:   btnRebondMur,
 		RandomSpawnButton: btnRandomSpawn,
+		FormButton:        btnForm,
 	}
 
 	err := ebiten.RunGame(&g)

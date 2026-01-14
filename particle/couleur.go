@@ -1,7 +1,6 @@
 package particle
 
 import (
-	"fmt"
 	"math/rand"
 	"project-particles/config"
 )
@@ -47,6 +46,5 @@ func Update_couleur() {
 		}
 
 	}
-	fmt.Println(config.General.Red)
 
 }

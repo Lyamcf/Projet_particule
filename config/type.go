@@ -26,19 +26,20 @@ type Config struct {
 	Menu                     bool    //Permet de savoir si on est dans le menu ou pas
 	Couleur                  bool    //active la couleur des particules
 	GeneratorType            string
-	RectX                    int
-	RectY                    int
-	RectWidth                int
-	RectHeight               int
-	CircleCenterX            int
-	CircleCenterY            int
-	CircleRadius             int
-	Red                      float64
-	Blue                     float64
-	Green                    float64
-	SigneR                   bool
-	SigneB                   bool
-	SigneG                   bool
+
+	RectX         int
+	RectY         int
+	RectWidth     int
+	RectHeight    int
+	CircleCenterX int
+	CircleCenterY int
+	CircleRadius  int
+	Red           float64
+	Blue          float64
+	Green         float64
+	SigneR        bool
+	SigneB        bool
+	SigneG        bool
 }
 
 var General Config

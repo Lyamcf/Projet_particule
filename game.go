@@ -18,4 +18,5 @@ type game struct {
 	couleurButton     button.Button
 	RebondMurButton   button.Button
 	RandomSpawnButton button.Button
+	FormButton        button.Button
 }
