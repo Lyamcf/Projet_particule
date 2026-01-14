@@ -25,6 +25,15 @@ type Config struct {
 	Dy                       float64 //JFB hauteur du sprite
 	Menu                     bool    //Permet de savoir si on est dans le menu ou pas
 	Couleur                  bool    //active la couleur des particules
+	GeneratorType string
+	RectX         int
+	RectY         int
+	RectWidth     int
+	RectHeight    int
+	CircleCenterX int
+	CircleCenterY int
+	CircleRadius  int
+
 }
 
 var General Config

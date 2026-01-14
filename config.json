@@ -5,10 +5,10 @@
 	"ParticleImage": "assets/particleinit.png",
 	"Debug": true,
 	"InitNumParticles": 1,
-	"RandomSpawn": false,
+	"RandomSpawn": true,
 	"SpawnX": 400,
 	"SpawnY": 400,
-	"SpawnRate": 1,
+	"SpawnRate": 10,
 	"SpawnNumber" : 1,
 	"Gravité" : 9.89,
 	"Largeur" : 10,
@@ -16,5 +16,14 @@
 	"VitesseRotation" : 0,
 	"MaxLifetime" : 480,
 	"Menu": true,
-	"Couleur": false
+	"Couleur": false,
+	"GeneratorType": "rectangle",
+	"RectX": 200,
+	"RectY": 100,
+	"RectWidth": 300,
+	"RectHeight": 150,
+	"CircleCenterX": 400,
+	"CircleCenterY": 300,
+	"CircleRadius": 100
+
 }
