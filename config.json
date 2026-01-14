@@ -4,11 +4,11 @@
   	"WindowSizeY": 600,
 	"ParticleImage": "assets/particleinit.png",
 	"Debug": true,
-	"InitNumParticles": 1,
+	"InitNumParticles": 20,
 	"RandomSpawn": true,
-	"SpawnX": 400,
+	"SpawnX": 300,
 	"SpawnY": 400,
-	"SpawnRate": 10,
+	"SpawnRate": 3,
 	"SpawnNumber" : 1,
 	"Gravité" : 9.89,
 	"Largeur" : 10,
@@ -17,13 +17,11 @@
 	"MaxLifetime" : 480,
 	"Menu": true,
 	"Couleur": false,
-	"GeneratorType": "rectangle",
-	"RectX": 200,
-	"RectY": 100,
+	"GeneratorType": "circle",
 	"RectWidth": 300,
 	"RectHeight": 150,
-	"CircleCenterX": 400,
-	"CircleCenterY": 300,
-	"CircleRadius": 100
-
+	"CircleRadius": 100,
+	"FollowMouse": true,
+	"MouseX": 1,
+	"MouseY": 1
 }

@@ -28,19 +28,8 @@ func AddSysteme() *Particle {
 	// =========================
 	// CAS 1 : Spawn aléatoire
 	// =========================
+
 	if config.General.RandomSpawn {
-
-		// Générateur circulaire avec vitesse radiale
-		if config.General.GeneratorType == "circle" {
-			GenerateCircleRadial(p)
-			return p
-		}
-
-		// -------- Générateur rectangle --------
-		if config.General.GeneratorType == "rectangle" {
-			GenerateRectangleContourRadial(p)
-			return p
-		}
 
 		// -------- Générateur par défaut (fenêtre) --------
 
@@ -85,6 +74,22 @@ func AddSysteme() *Particle {
 	p.VitesseInitialeX = VX
 	p.VitesseY = VY
 	p.VitesseInitialeY = VY
+
+	if config.General.FollowMouse {
+		UpdateMouseFollow(p)
+	}
+
+	// Générateur circulaire avec vitesse radiale
+	if config.General.GeneratorType == "circle" {
+		GenerateCircleRadial(p)
+		return p
+	}
+
+	// -------- Générateur rectangle --------
+	if config.General.GeneratorType == "rectangle" {
+		GenerateRectangleContourRadial(p)
+		return p
+	}
 
 	return p
 }

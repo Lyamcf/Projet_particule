@@ -3,6 +3,8 @@ package particles
 import (
 	"project-particles/config"
 	"project-particles/particle"
+
+	"github.com/hajimehoshi/ebiten/v2"
 )
 
 // Update met à jour l’état du système de particules.
@@ -128,6 +130,10 @@ func (s *System) Update() {
 	config.General.SpawnNumber += config.General.SpawnRate
 	i := int(config.General.SpawnNumber)
 	config.General.SpawnNumber -= float64(i)
+
+	mx, my := ebiten.CursorPosition()
+	config.General.MouseX = float64(mx)
+	config.General.MouseY = float64(my)
 
 	// Ajout effectif des nouvelles particules
 	for e := 0; e < i; e++ {
