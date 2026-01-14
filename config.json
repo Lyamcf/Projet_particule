@@ -29,6 +29,7 @@
 	"Green":1,
 	"SigneR":false,
 	"SigneB":false,
-	"SigneG":false
+	"SigneG":false,
+	"Suivi":true
 
 }

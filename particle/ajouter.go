@@ -85,7 +85,8 @@ func AddSysteme() *Particle {
 	p.VitesseY = VY
 	p.VitesseInitialeY = VY
 
-	if config.General.FollowMouse {
+	if config.General.FollowMouse && config.General.Suivi {
+
 		UpdateMouseFollow(p)
 	}
 
