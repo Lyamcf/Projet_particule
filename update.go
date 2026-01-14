@@ -96,7 +96,7 @@ func (g *game) Update() error {
 		}
 
 	} else {
-		// Lance le systeme de particules
+		// Lance le systeme de particule
 		g.system.Update()
 		if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
 			config.General.Menu = true
