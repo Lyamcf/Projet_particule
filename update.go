@@ -58,13 +58,13 @@ func (g *game) Update() error {
 		g.couleurGlobButton.Update()
 		if g.couleurGlobButton.IsHovered && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
 			config.General.GlobalCouleur = !config.General.GlobalCouleur
-			if config.General.Couleur{}
-			if config.General.GlobalCouleur {
-				g.couleurGlobButton.Color = color.RGBA{0, 255, 0, 255} // Vert
-			} else {
-				g.couleurGlobButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
+			if config.General.Couleur {
+				if config.General.GlobalCouleur {
+					g.couleurGlobButton.Color = color.RGBA{0, 255, 0, 255} // Vert
+				} else {
+					g.couleurGlobButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
+				}
 			}
-		}
 		}
 		g.SuiviButton.Update()
 		if g.SuiviButton.IsHovered && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
