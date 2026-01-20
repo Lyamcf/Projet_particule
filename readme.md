@@ -89,7 +89,7 @@ Fonctions spécifiques aux particules
 - `couleur.go`             : Gestion et modification des couleurs  
 - `EstparticuleDanscadre.go`: Vérification si une particule est dans le cadre  
 - `form_generator.go`      : Gestion des formes de génération  
-- `generator_mobile.go`    : Gestion du générateur mobile  
+- `generator_mobile.go`    : Gestion du générateur mobile qui suit la souris grâce à Ebiten
 - `type.go`                : Définition des types spécifiques aux particules  
 
 #### button/
