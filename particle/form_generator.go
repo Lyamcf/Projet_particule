@@ -43,13 +43,15 @@ func GenerateCircleRadial(p *Particle) {
 // Générateur rectangulaire simple
 func GenerateRectangleContourRadial(p *Particle) {
 
-	x := float64(p.PositionX)
-	y := float64(p.PositionY)
+	cx := float64(p.PositionX)
+	cy := float64(p.PositionY)
+
 	w := float64(config.General.RectWidth)
 	h := float64(config.General.RectHeight)
 
-	cx := x + w/2
-	cy := y + h/2
+	// Coin haut-gauche du rectangle
+	x := cx - w/2
+	y := cy - h/2
 
 	side := rand.Intn(4)
 
@@ -68,7 +70,7 @@ func GenerateRectangleContourRadial(p *Particle) {
 		p.PositionY = y + rand.Float64()*h
 	}
 
-	// Direction depuis le centre
+	// Direction radiale depuis le centre
 	dx := p.PositionX - cx
 	dy := p.PositionY - cy
 

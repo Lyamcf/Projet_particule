@@ -125,19 +125,6 @@ func (g *game) Update() error {
 				g.FormButton.Color = color.RGBA{255, 0, 0, 255} // Rouge (Pas de forme)
 			}
 		}
-		g.SuiviButton.Update()
-		if g.SuiviButton.IsHovered && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
-			config.General.FollowMouse = !config.General.FollowMouse
-			if config.General.FollowMouse {
-				g.SuiviButton.Color = color.RGBA{0, 255, 0, 255} // Vert*
-
-			} else {
-				g.SuiviButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
-			}
-			if config.General.RandomSpawn {
-				g.SuiviButton.Color = color.RGBA{163, 163, 163, 255} // gris (inactif)
-			}
-		}
 
 	} else {
 		// Lance le systeme de particule
