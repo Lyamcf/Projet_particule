@@ -110,6 +110,13 @@ func (s *System) Update() {
 		p.PositionX += p.VitesseX
 		p.Rotation += p.VitesseRotation
 
+		//Changement de couleur de toutes les particules si le mode global est activé
+		if config.General.GlobalCouleur {
+			p.ColorRed = config.General.Red
+			p.ColorGreen = config.General.Green
+			p.ColorBlue = config.General.Blue
+		}
+
 		// ----- Gestion de la durée de vie -----
 		// L’opacité diminue progressivement jusqu’à disparition
 		p.Lifetime++

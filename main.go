@@ -78,6 +78,20 @@ func main() {
 		Color: colCouleur,
 	}
 
+	colCouleurGLob := color.RGBA{255, 0, 0, 255} // Rouge (False)
+	if config.General.GlobalCouleur {
+		colCouleurGLob = color.RGBA{0, 255, 0, 255} // Vert (True)
+	}
+	if !config.General.Couleur {
+		colCouleurGLob = color.RGBA{163, 163, 163, 255} // gris (inactif)
+	}
+
+	btnCouleurGlob := button.Button{
+		X: config.General.WindowSizeX/2 + 150, Y: 500, W: 100, H: 50,
+		Label: "COULEUR",
+		Color: colCouleurGLob,
+	}
+
 	colForm := color.RGBA{255, 0, 0, 255} // Rouge (Pas de forme)
 	if config.General.GeneratorType == "rectangle" {
 		colForm = color.RGBA{67, 246, 247, 255} // Bleu (rectangle)
@@ -94,15 +108,30 @@ func main() {
 		Label: "FORM",
 		Color: colForm,
 	}
+	colSuivi := color.RGBA{255, 0, 0, 255}
+	if config.General.FollowMouse {
+		colSuivi = color.RGBA{0, 255, 0, 255}
+	}
+	if config.General.RandomSpawn {
+		colSuivi = color.RGBA{163, 163, 163, 255} // gris (inactif)
+	}
+
+	btnSuivi := button.Button{
+		X: config.General.WindowSizeX/2 - 250, Y: 400, W: 100, H: 50,
+		Label: "SUIVI",
+		Color: colSuivi,
+	}
 
 	g := game{
 		system:            particles.NewSystem(),
 		playButton:        btnPlay,
 		debugButton:       btnDebug,
 		couleurButton:     btnCouleur,
+		couleurGlobButton: btnCouleurGlob,
 		RebondMurButton:   btnRebondMur,
 		RandomSpawnButton: btnRandomSpawn,
 		FormButton:        btnForm,
+		SuiviButton:       btnSuivi,
 	}
 
 	err := ebiten.RunGame(&g)

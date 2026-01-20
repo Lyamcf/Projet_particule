@@ -38,6 +38,7 @@ type Config struct {
 	SigneR                   bool
 	SigneB                   bool
 	SigneG                   bool
+	GlobalCouleur            bool
 	Suivi                    bool
 }
 

@@ -16,7 +16,9 @@ type game struct {
 	playButton        button.Button
 	debugButton       button.Button
 	couleurButton     button.Button
+	couleurGlobButton button.Button
 	RebondMurButton   button.Button
 	RandomSpawnButton button.Button
 	FormButton        button.Button
+	SuiviButton       button.Button
 }

@@ -46,9 +46,36 @@ func (g *game) Update() error {
 			config.General.Couleur = !config.General.Couleur
 
 			if config.General.Couleur {
-				g.couleurButton.Color = color.RGBA{0, 255, 0, 255} // Vert
+				g.couleurButton.Color = color.RGBA{0, 255, 0, 255}     // Vert
+				g.couleurGlobButton.Color = color.RGBA{255, 0, 0, 255} // Rouge (inactif)
+				config.General.GlobalCouleur = false
 			} else {
-				g.couleurButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
+				g.couleurButton.Color = color.RGBA{255, 0, 0, 255}         // Rouge
+				g.couleurGlobButton.Color = color.RGBA{163, 163, 163, 255} // gris (inactif)
+				config.General.GlobalCouleur = false
+			}
+		}
+		g.couleurGlobButton.Update()
+		if g.couleurGlobButton.IsHovered && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+			config.General.GlobalCouleur = !config.General.GlobalCouleur
+
+			if config.General.GlobalCouleur {
+				g.couleurGlobButton.Color = color.RGBA{0, 255, 0, 255} // Vert
+			} else {
+				g.couleurGlobButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
+			}
+		}
+		g.SuiviButton.Update()
+		if g.SuiviButton.IsHovered && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+			config.General.FollowMouse = !config.General.FollowMouse
+			if config.General.FollowMouse {
+				g.SuiviButton.Color = color.RGBA{0, 255, 0, 255} // Vert*
+
+			} else {
+				g.SuiviButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
+			}
+			if config.General.RandomSpawn {
+				g.SuiviButton.Color = color.RGBA{163, 163, 163, 255} // gris (inactif)
 			}
 		}
 
@@ -70,11 +97,14 @@ func (g *game) Update() error {
 			if config.General.RandomSpawn {
 				g.RandomSpawnButton.Color = color.RGBA{0, 255, 0, 255} // Vert*
 				config.General.GeneratorType = ""
-				g.FormButton.Color = color.RGBA{163, 163, 163, 255} // gris (inactif)
+				g.FormButton.Color = color.RGBA{163, 163, 163, 255}  // gris (inactif)
+				g.SuiviButton.Color = color.RGBA{163, 163, 163, 255} // gris (inactif)
 			} else {
 				g.RandomSpawnButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
 				config.General.GeneratorType = ""
-				g.FormButton.Color = color.RGBA{255, 0, 0, 255} // Rouge (Pas de forme)
+				config.General.FollowMouse = false
+				g.FormButton.Color = color.RGBA{255, 0, 0, 255}  // Rouge (Pas de forme)
+				g.SuiviButton.Color = color.RGBA{255, 0, 0, 255} // Rouge (Pas de forme)
 			}
 		}
 		g.FormButton.Update()
@@ -92,6 +122,19 @@ func (g *game) Update() error {
 			} else {
 				config.General.GeneratorType = ""
 				g.FormButton.Color = color.RGBA{255, 0, 0, 255} // Rouge (Pas de forme)
+			}
+		}
+		g.SuiviButton.Update()
+		if g.SuiviButton.IsHovered && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+			config.General.FollowMouse = !config.General.FollowMouse
+			if config.General.FollowMouse {
+				g.SuiviButton.Color = color.RGBA{0, 255, 0, 255} // Vert*
+
+			} else {
+				g.SuiviButton.Color = color.RGBA{255, 0, 0, 255} // Rouge
+			}
+			if config.General.RandomSpawn {
+				g.SuiviButton.Color = color.RGBA{163, 163, 163, 255} // gris (inactif)
 			}
 		}
 
