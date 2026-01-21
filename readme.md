@@ -128,7 +128,7 @@ Le projet permet d’ajouter et activer des extensions via `config.json` :
 - **Générateur mobile** : déplacement du générateur pour suivre un objet ou la souris.  
 - **Modification dynamique** : ajustement des paramètres à l’exécution via une interface.  
 - **Optimisation mémoire** : suppression ou réutilisation des particules mortes pour éviter la surconsommation mémoire.  
-- **Collisions** : détection et réaction aux collisions entre particules.  
+- **Rebond Mur** : détection et réaction aux collisions avec les murs.  
 
 ---
 
