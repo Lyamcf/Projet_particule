@@ -22,6 +22,8 @@ func almostEqual(a, b float64) bool {
 // le cercle de rayon CircleRadius, centré sur la position initiale
 // de la particule (ici (0,0)).
 func TestGenerateCircleRadial_PositionSurCercle(t *testing.T) {
+	config.General.RandomSpawn = true
+	config.General.GeneratorType = "circle"
 	rand.Seed(42)
 
 	config.General.CircleRadius = 50
@@ -47,6 +49,8 @@ func TestGenerateCircleRadial_PositionSurCercle(t *testing.T) {
 // du cercle, c'est-à-dire dans la même direction que le vecteur
 // allant du centre vers la position de la particule.
 func TestGenerateCircleRadial_VitesseRadialeSortante(t *testing.T) {
+	config.General.RandomSpawn = true
+	config.General.GeneratorType = "circle"
 	rand.Seed(42)
 
 	config.General.CircleRadius = 50
@@ -67,6 +71,8 @@ func TestGenerateCircleRadial_VitesseRadialeSortante(t *testing.T) {
 // vitesse générée est comprise dans les bornes attendues
 // (entre 3 et 13 incluses).
 func TestGenerateCircleRadial_NormeVitesse(t *testing.T) {
+	config.General.RandomSpawn = true
+	config.General.GeneratorType = "circle"
 	rand.Seed(42)
 
 	var p Particle
@@ -82,6 +88,8 @@ func TestGenerateCircleRadial_NormeVitesse(t *testing.T) {
 // initiale est correctement stockée dans les champs
 // VitesseInitialeX et VitesseInitialeY.
 func TestGenerateCircleRadial_VitesseInitiale(t *testing.T) {
+	config.General.RandomSpawn = true
+	config.General.GeneratorType = "circle"
 	rand.Seed(42)
 
 	var p Particle
@@ -96,6 +104,8 @@ func TestGenerateCircleRadial_VitesseInitiale(t *testing.T) {
 // la particule est générée strictement sur l'un des côtés du rectangle
 // centré sur la position initiale de la particule.
 func TestGenerateRectangleContourRadial_PositionSurContour(t *testing.T) {
+	config.General.RandomSpawn = true
+	config.General.GeneratorType = "rectangle"
 	rand.Seed(24)
 
 	config.General.RectWidth = 200
@@ -124,6 +134,8 @@ func TestGenerateRectangleContourRadial_PositionSurContour(t *testing.T) {
 // la vitesse initiale est dirigée vers l'extérieur du rectangle,
 // depuis son centre géométrique (position initiale de la particule).
 func TestGenerateRectangleContourRadial_VitesseRadialeSortante(t *testing.T) {
+	config.General.RandomSpawn = true
+	config.General.GeneratorType = "rectangle"
 	rand.Seed(24)
 
 	config.General.RectWidth = 200
@@ -145,6 +157,8 @@ func TestGenerateRectangleContourRadial_VitesseRadialeSortante(t *testing.T) {
 // de la vitesse générée est comprise dans les bornes attendues
 // (entre 3 et 13 incluses).
 func TestGenerateRectangleContourRadial_NormeVitesse(t *testing.T) {
+	config.General.RandomSpawn = true
+	config.General.GeneratorType = "rectangle"
 	rand.Seed(24)
 
 	var p Particle
@@ -160,6 +174,8 @@ func TestGenerateRectangleContourRadial_NormeVitesse(t *testing.T) {
 // circulaire et rectangulaire restent stables lorsqu'ils sont
 // appelés un grand nombre de fois (test de robustesse).
 func TestGenerateRadial_StressTest(t *testing.T) {
+	config.General.RandomSpawn = true
+	config.General.GeneratorType = "rectangle"
 	rand.Seed(123)
 
 	config.General.CircleRadius = 50
@@ -181,6 +197,8 @@ func TestGenerateRadial_StressTest(t *testing.T) {
 // de position et de vitesse générées ne contiennent ni NaN
 // ni Inf, ce qui garantit la robustesse numérique.
 func TestGenerateRadial_AbsenceNaNInf(t *testing.T) {
+	config.General.RandomSpawn = true
+	config.General.GeneratorType = "circle"
 	rand.Seed(456)
 
 	config.General.CircleRadius = 50
@@ -189,6 +207,8 @@ func TestGenerateRadial_AbsenceNaNInf(t *testing.T) {
 
 	var p Particle
 	GenerateCircleRadial(&p)
+
+	config.General.GeneratorType = "rectangle"
 
 	values := []float64{
 		p.PositionX,
