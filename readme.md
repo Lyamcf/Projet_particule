@@ -121,11 +121,11 @@ Gestion des boutons et interface
 Le projet permet d’ajouter et activer des extensions via `config.json` :  
 
 - **Gravité** : ajout d’une accélération verticale sur chaque particule.  
-- **Sortie de l’écran** : suppression ou arrêt de mise à jour des particules hors de l’écran.  
-- **Durée de vie** : disparition progressive ou instantanée des particules après un certain temps.  
+- **Sortie de l’écran** : suppression de mise à jour des particules hors de l’écran.  
+- **Durée de vie** : disparition progressive  des particules après un certain temps.  
 - **Variation visuelle** : modification dynamique de la couleur, taille, rotation ou transparence.  
-- **Forme du générateur** : possibilité d’engendrer des particules sur des formes (point, cercle, etc.).  
-- **Générateur mobile** : déplacement du générateur pour suivre un objet ou la souris.  
+- **Forme du générateur** : possibilité d’engendrer des particules sur des formes (point, cercle, rectangle).  
+- **Générateur mobile** : déplacement du générateur pour suivre la souris.  
 - **Modification dynamique** : ajustement des paramètres à l’exécution via une interface.  
 - **Optimisation mémoire** : suppression ou réutilisation des particules mortes pour éviter la surconsommation mémoire.  
 - **Rebond Mur** : détection et réaction aux collisions avec les murs.  
