@@ -13,6 +13,7 @@ import (
 // une table afin de vérifier le comportement de la fonction avec différentes
 // valeurs (origine, valeurs positives, négatives et décimales).
 func TestUpdateMouseFollow_TableDriven(t *testing.T) {
+	config.General.FollowMouse = true
 	tests := []struct {
 		name   string
 		mouseX float64
